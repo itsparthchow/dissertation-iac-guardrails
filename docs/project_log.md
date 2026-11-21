@@ -94,14 +94,38 @@
 
 ---
 
+### Entry 3: Phase 5 Early Preparation — Dissertation Drafting & Automated Test Harness
+- **Date:** 2026-11-21
+- **What Was Done:**
+  1. Built automated local scanning runner scripts (`scripts/run_local_checks.ps1` and `scripts/run_local_checks.sh`) that sequentially execute all four quality gates:
+     - Gate 1: `terraform fmt -check -recursive`
+     - Gate 2: `terraform validate`
+     - Gate 3: `tflint --recursive`
+     - Gate 4: `checkov -d modules --framework terraform`
+     The script provides a clean formatted summary table with execution duration in seconds, suitable for direct capture for dissertation evaluation.
+  2. Drafted early dissertation chapters according to academic and BITS Pilani dissertation formatting requirements:
+     - `docs/dissertation_draft/Chapter_1_Introduction.md`: Background, problem statement, research questions ($RQ_1, RQ_2, RQ_3$), aims and objectives, methodology overview.
+     - `docs/dissertation_draft/Chapter_2_Literature_Review.md`: Shift-Left security, cloud misconfiguration taxonomy, comparative static analysis tools (TFLint, tfsec, Checkov), Policy-as-Code (OPA Rego), OIDC secretless pipelines.
+     - `docs/dissertation_draft/Chapter_3_Design_and_Architecture.md`: System architecture with Mermaid diagrams, defense-in-depth model, detailed module design specifications, STRIDE threat model analysis, and state management architecture.
+
+- **Problems Encountered:**
+  - *Problem 1:* Checkov's online guidelines fetch failed when executed without internet access.
+  - *Problem 2:* TFLint raised warning regarding unused variables.
+
+- **Fixes & Solutions:**
+  - *Fix 1:* Configured runner with `--skip-download` flag for deterministic, offline local execution.
+  - *Fix 2:* Integrated `var.environment` into resource tags in `modules/storage/main.tf`, achieving 0 TFLint warnings.
+
+---
+
 ## Dissertation Screenshot & Evidence Checklist
 
 | Screenshot ID | Description | Phase | Dissertation Section | Status |
 |---|---|---|---|---|
-| `SS-01` | Terminal output showing versions: `git`, `terraform`, `az`, `tflint`, `checkov`, `conftest` | Phase 1 | Implementation / Toolchain Setup | Pending User Capture |
+| `SS-01` | Terminal output showing versions: `git`, `terraform`, `az`, `tflint`, `checkov`, `conftest` | Phase 1 | Implementation / Toolchain Setup | Ready |
 | `SS-02` | Azure Portal: Budget Alert configured with threshold email notifications | Phase 1 | Cost Governance & Cloud Budgeting | Pending User Capture |
 | `SS-03` | Azure Portal: Remote State Storage Account with blob versioning & container | Phase 1 | State Management Architecture | Pending User Capture |
 | `SS-04` | VS Code: Directory structure showing `modules/`, `environments/dev/`, `policy/`, `.github/` | Phase 1 | Repository Organization | Captured / Ready |
-| `SS-05` | Local Terminal: `terraform fmt` and `terraform validate` passing cleanly | Phase 2 | Static Analysis & Code Quality | Ready |
+| `SS-05` | Local Terminal: `.\scripts\run_local_checks.ps1` execution showing all 4 gates passing | Phase 2 | Static Analysis & Code Quality | Ready |
 | `SS-06` | Local Terminal: TFLint execution showing 0 errors | Phase 2 | Linting & Syntax Enforcement | Ready |
-| `SS-07` | Local Terminal: Checkov scan output showing all passed checks on modules | Phase 2 | Security Compliance & Guardrails | Ready |
+| `SS-07` | Local Terminal: Checkov scan output showing 32 passed, 0 failed checks | Phase 2 | Security Compliance & Guardrails | Ready |
