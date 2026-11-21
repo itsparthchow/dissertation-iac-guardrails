@@ -1,0 +1,46 @@
+# Local .terraform directories
+**/.terraform/*
+.terraform/
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude all .tfvars files with secrets, but retain .example
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Ignore override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Ignore CLI config files
+.terraformrc
+terraform.rc
+
+# Terraform plan output files
+tfplan*
+*.tfplan
+
+# TFLint cache
+.tflint.d/
+
+# Checkov reports and caches
+.checkov.baseline
+checkov_report*.json
+checkov_report*.xml
+
+# Conftest trace
+conftest-debug.json
+
+# OS generated files
+.DS_Store
+Thumbs.db

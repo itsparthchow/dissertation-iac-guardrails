@@ -1,0 +1,17 @@
+# Development Environment Variable Values
+environment          = "dev"
+location             = "eastus"
+resource_group_name  = "rg-guardrails-dev"
+storage_account_name = "stguardrailsdev01"
+key_vault_name       = "kv-guardrails-dev-01"
+
+# Replace with your actual Azure Active Directory / Entra ID Tenant ID
+# Run: az account show --query tenantId -o tsv
+tenant_id = "00000000-0000-0000-0000-000000000000"
+
+tags = {
+  Environment = "dev"
+  Project     = "IaC Guardrails"
+  ManagedBy   = "Terraform"
+  Owner       = "Parth"
+}
