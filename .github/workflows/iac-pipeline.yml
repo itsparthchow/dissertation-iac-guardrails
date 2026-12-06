@@ -95,6 +95,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check Azure secrets are set
+        env:
+          C: ${{ secrets.AZURE_CLIENT_ID }}
+          T: ${{ secrets.AZURE_TENANT_ID }}
+          S: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+        run: |
+          echo "client id length: ${#C}"
+          echo "tenant id length: ${#T}"
+          echo "subscription id length: ${#S}"
+
       - name: Azure Login (OIDC)
         uses: azure/login@v2
         with:
