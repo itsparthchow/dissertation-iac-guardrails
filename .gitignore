@@ -11,11 +11,6 @@
 crash.log
 crash.*.log
 
-# Exclude all .tfvars files with secrets, but retain .example
-*.tfvars
-*.tfvars.json
-!*.tfvars.example
-
 # Ignore override files
 override.tf
 override.tf.json
