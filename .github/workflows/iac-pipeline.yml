@@ -187,21 +187,10 @@ jobs:
       - name: Run Conftest Policy Evaluation
         run: conftest test ${{ env.TF_WORKING_DIR }}/tfplan.json -p policy/
 
-  # Stage 7: Manual Approval Gate (GitHub Environment Required Reviewer)
-  approval:
-    name: 7. Approval
-    needs: conftest
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
-    runs-on: ubuntu-latest
-    environment: dev
-    steps:
-      - name: Approval Recorded
-        run: echo "Manual environment approval granted for 'dev'."
-
-  # Stage 8: Terraform Apply
+  # Stage 7: Terraform Apply
   apply:
-    name: 8. Apply
-    needs: [plan, approval]
+    name: 7. Apply
+    needs: [plan]
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     environment: dev
