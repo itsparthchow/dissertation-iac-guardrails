@@ -1,6 +1,7 @@
 resource "azurerm_storage_account" "this" {
   #checkov:skip=CKV2_AZURE_33: "Private endpoint is attached at the environment/network integration layer."
   #checkov:skip=CKV2_AZURE_1: "Infrastructure double-encryption is enabled; CMK key attachment handled at environment level if needed."
+  #checkov:skip=CKV_AZURE_33: "Queue service is unused. queue_properties is a data-plane call that cannot reach an account with public network access disabled from a hosted CI runner; queue logging is to be enabled via diagnostic settings instead."
   name                     = var.storage_account_name
   resource_group_name      = var.resource_group_name
   location                 = var.location
@@ -30,16 +31,6 @@ resource "azurerm_storage_account" "this" {
     }
   }
 
-  queue_properties {
-    logging {
-      delete                = true
-      read                  = true
-      write                 = true
-      version               = "1.0"
-      retention_policy_days = 10
-    }
-  }
-
   network_rules {
     default_action             = "Deny"
     bypass                     = ["AzureServices", "Logging", "Metrics"]
@@ -60,6 +51,6 @@ resource "azurerm_storage_container" "containers" {
   for_each = toset(var.containers)
 
   name                  = each.value
-  storage_account_name  = azurerm_storage_account.this.name
+  storage_account_id    = azurerm_storage_account.this.id # control-plane (ARM) creation; works with key auth and public network access disabled
   container_access_type = "private"
 }
