@@ -118,6 +118,31 @@
 
 ---
 
+### Entry 4: Phase 3 — OIDC Authentication, Ordered Guardrails Pipeline & Environment Approval
+- **Date:** 2026-12-06
+- **What Was Done:**
+  1. **OIDC Automation (`scripts/setup_oidc.ps1`):**
+     - Automated Entra ID App Registration (`sp-iac-guardrails-github`), Service Principal creation, and Federated Identity Credentials (`master` branch, `pull_request`, and `dev` GitHub Environment).
+     - Scoped RBAC strictly to least privilege: `Contributor` only on `rg-guardrails-dev` (plus `Storage Blob Data Contributor` on `rg-tfstate-mgmt` when present).
+     - Switched `environments/dev/main.tf` to reference `data "azurerm_resource_group" "dev"` so resource-group-scoped least-privilege permissions and repeated `terraform destroy` runs preserve the target resource group and its RBAC assignment.
+  2. **Ordered GitHub Actions Pipeline (`.github/workflows/iac-pipeline.yml`):**
+     - Implemented the 8 ordered stages: `1. Fmt and Validate` -> `2. TFLint` -> `3. Checkov` -> `4. Plan` -> `5. Show JSON` -> `6. Conftest` -> `7. Approval` -> `8. Apply`.
+     - Configured `environment: dev` on `approval` and `apply` so GitHub Environment required reviewer approval gates deployment.
+  3. **OPA / Conftest Policies (`policy/guardrails.rego`, `policy/guardrails_test.rego`):**
+     - Implemented 4 Rego policies (`owner-tag`, `approved-region`, `public-blob-access`, `tls-version`) with 4 passing unit tests (`conftest verify`).
+  4. **Setup Guide (`docs/phase3_oidc_and_pipeline.md`):**
+     - Documented the 3-step setup for OIDC, GitHub Secrets, and GitHub Environment required reviewer configuration.
+
+- **Problems Encountered:**
+  - *Problem 1:* Checkov flagged `CKV_AZURE_206` on `environments/dev/main.tf` because `account_replication_type` was set to `"LRS"`.
+  - *Problem 2:* Creating/destroying the resource group inside `environments/dev` would conflict with resource-group-scoped least-privilege RBAC.
+
+- **Fixes & Solutions:**
+  - *Fix 1:* Updated `account_replication_type = "GRS"` in `environments/dev/main.tf`; full repo Checkov scan passed with 0 failures.
+  - *Fix 2:* Pre-create `rg-guardrails-dev` in `scripts/setup_oidc.ps1` and reference it via `data "azurerm_resource_group" "dev"`.
+
+---
+
 ## Dissertation Screenshot & Evidence Checklist
 
 | Screenshot ID | Description | Phase | Dissertation Section | Status |

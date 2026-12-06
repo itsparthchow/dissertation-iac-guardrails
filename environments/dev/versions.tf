@@ -8,13 +8,9 @@ terraform {
     }
   }
 
-  # Uncomment and configure after running scripts/setup_remote_state.ps1:
-  # backend "azurerm" {
-  #   resource_group_name  = "rg-tfstate-mgmt"
-  #   storage_account_name = "<YOUR_REMOTE_STATE_STORAGE_ACCOUNT>"
-  #   container_name       = "tfstate"
-  #   key                  = "dev.terraform.tfstate"
-  # }
+  # Remote state backend configured via -backend-config in CI pipeline
+  # (TFSTATE_RESOURCE_GROUP, TFSTATE_STORAGE_ACCOUNT, TFSTATE_CONTAINER)
+  backend "azurerm" {}
 }
 
 provider "azurerm" {

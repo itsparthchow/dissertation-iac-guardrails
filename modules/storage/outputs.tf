@@ -13,7 +13,3 @@ output "primary_blob_endpoint" {
   value       = azurerm_storage_account.this.primary_blob_endpoint
 }
 
-output "containers" {
-  description = "Map of created containers and their resource IDs."
-  value       = { for c, res in azurerm_storage_container.containers : c => res.id }
-}

@@ -1,6 +1,6 @@
 output "resource_group_name" {
   description = "The name of the provisioned dev resource group."
-  value       = azurerm_resource_group.dev.name
+  value       = data.azurerm_resource_group.dev.name
 }
 
 output "storage_account_id" {

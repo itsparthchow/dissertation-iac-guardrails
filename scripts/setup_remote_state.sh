@@ -48,7 +48,7 @@ echo "==> Creating 'tfstate' container..."
 az storage container create \
     --name "tfstate" \
     --account-name "${STORAGE_ACCOUNT_NAME}" \
-    --auth-mode login \
+    --auth-mode key \
     --output table
 
 echo ""

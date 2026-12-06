@@ -25,11 +25,6 @@ variable "storage_account_name" {
   description = "Name of the development storage account."
   type        = string
   default     = "stguardrailsdev01"
-
-  validation {
-    condition     = can(regex("^[a-z0-9]{3,24}$", var.storage_account_name))
-    error_message = "The storage_account_name must be between 3 and 24 lowercase alphanumeric characters."
-  }
 }
 
 variable "key_vault_name" {

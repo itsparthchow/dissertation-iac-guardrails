@@ -69,7 +69,7 @@ Write-Host "==> Creating 'tfstate' container..."
 az storage container create `
     --name "tfstate" `
     --account-name $storageAccountName `
-    --auth-mode login `
+    --auth-mode key `
     --output table
 
 Write-Host ""
