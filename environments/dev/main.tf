@@ -10,7 +10,7 @@ module "secure_storage" {
   location                 = var.location
   environment              = var.environment
   account_tier             = "Standard"
-  account_replication_type = "LRS"
+  account_replication_type = "GRS"
   containers               = ["devdata", "backups"]
   tags                     = var.tags
 }
